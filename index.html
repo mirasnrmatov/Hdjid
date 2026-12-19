@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Еңбек құқығы</title>
+<meta name="theme-color" content="#000000">
+<meta name="claude:search" content="Қазақша еңбек құқығы қосымшасы: AI чат, келісімшартты тексеру, есептегіш және өтініш жасау. Қара дизайн, SVG белгішелер.">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Еңбек құқығы","short_name":"Еңбек","start_url":".","display":"standalone","background_color":"#000000","theme_color":"#000000","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23000%27/%3E%3Cpath d=%27M32 12v36M20 48h24M16 22h32M16 22l-6 14h12zM48 22l-6 14h12z%27 stroke=%27%23f0c75e%27 stroke-width=%273%27 fill=none stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
+<style>
+:root{--bg:#000;--s1:#0a0a0c;--s2:#111114;--ln:#1e1e23;--tx:#f3f3f4;--mu:#85858f;--ac:#f0c75e;--rd:#ff5d5d;--yl:#ffb84d;--gn:#4ade80}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;justify-content:center;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{position:relative;width:100%;max-width:640px;height:100%;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% -10%,#1a1608 0%,#000 60%)}
+#grid{position:absolute;inset:0;pointer-events:none;opacity:.5}
+header{position:relative;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 18px 12px}
+header h1{font-size:17px;font-weight:600;margin:0;letter-spacing:.2px}
+#logo{width:34px;height:34px}
+#logo .beam{transform-origin:32px 22px;animation:tilt 5s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.draw{stroke-dasharray:140;stroke-dashoffset:140;animation:draw 1.2s .1s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+main{position:relative;flex:1;min-height:0;overflow:hidden}
+.view{position:absolute;inset:0;display:none;flex-direction:column;padding:0 16px}
+.view.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:4px 0 16px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+nav{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ln);background:rgba(0,0,0,.92);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;color:var(--mu);font-size:11.5px;cursor:pointer;transition:color .2s}
+nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+nav button.on{color:var(--ac)}
+nav button.on svg{transform:translateY(-2px) scale(1.1)}
+/* chat */
+#msgs{display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 14px;border-radius:16px;animation:in .3s ease;word-wrap:break-word}
+.m.u{align-self:flex-end;background:var(--ac);color:#1a1405;border-bottom-right-radius:5px}
+.m.a{align-self:flex-start;background:var(--s2);border:1px solid var(--ln);border-bottom-left-radius:5px}
+.m.a p{margin:0 0 6px}.m.a p:last-child{margin:0}
+.m.a ul{margin:4px 0 6px;padding-left:18px}
+.m.a b{color:var(--ac);font-weight:600}
+.dots{display:flex;gap:5px;padding:4px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--mu);animation:bl 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.empty{display:flex;flex-direction:column;align-items:center;gap:18px;padding:30px 0 10px}
+.empty svg{width:84px;height:84px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{background:var(--s2);border:1px solid var(--ln);border-radius:20px;padding:8px 14px;cursor:pointer;font-size:13.5px;transition:border-color .2s,transform .15s}
+.chip:hover,.chip.on{border-color:var(--ac)}
+.chip.on{color:var(--ac)}
+.chip:active{transform:scale(.96)}
+.bar{display:flex;align-items:flex-end;gap:8px;padding:8px 0 12px}
+.bar textarea{flex:1;resize:none;max-height:120px;background:var(--s2);border:1px solid var(--ln);border-radius:22px;padding:11px 16px;outline:none;transition:border-color .2s}
+.bar textarea:focus{border-color:var(--ac)}
+.ib{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--s2);display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .2s}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ib.go{background:var(--ac);border-color:var(--ac);color:#1a1405}
+.ib:active{transform:scale(.92)}
+.ib.rec{background:var(--rd);border-color:var(--rd);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,93,93,.15)}}
+.note{color:var(--mu);font-size:11.5px;text-align:center;padding:0 0 6px}
+/* common */
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px;animation:in .3s ease}
+label{display:block;font-size:12.5px;color:var(--mu);margin:0 0 5px}
+.f{margin-bottom:12px}
+input[type=text],input[type=password],input[type=number],input[type=date],select,textarea.big{width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:11px 13px;outline:none;transition:border-color .2s;color-scheme:dark}
+input:focus,select:focus,textarea.big:focus{border-color:var(--ac)}
+textarea.big{min-height:200px;resize:vertical}
+.btn{width:100%;background:var(--ac);color:#1a1405;border:0;border-radius:14px;padding:13px;font-weight:600;cursor:pointer;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5}
+.btn.ghost{background:var(--s2);color:var(--tx);border:1px solid var(--ln)}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.res{font-size:30px;font-weight:700;color:var(--ac);letter-spacing:-.5px}
+.res small{display:block;font-size:12.5px;font-weight:400;color:var(--mu);letter-spacing:0;margin-top:2px}
+.chips.l{justify-content:flex-start;margin-bottom:14px}
+/* contract */
+.verdict{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px}
+.verdict svg{width:36px;height:36px;flex:none}
+.is{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--ln)}
+.is:first-of-type{border-top:0}
+.is svg{width:20px;height:20px;flex:none;margin-top:2px}
+.is.red svg{color:var(--rd)}.is.yellow svg{color:var(--yl)}.is.green svg{color:var(--gn)}
+/* docs */
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.dc{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:14px 12px;display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left;transition:border-color .2s,transform .15s}
+.dc svg{width:26px;height:26px;fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dc span{font-size:13.5px;line-height:1.3}
+.dc.on{border-color:var(--ac)}.dc:active{transform:scale(.97)}
+#paper{background:#fff;color:#111;border-radius:12px;padding:22px 20px;white-space:pre-wrap;font:14px/1.6 Georgia,"Times New Roman",serif;margin-bottom:12px}
+#paper h2{font:700 16px Georgia,serif;text-align:center;margin:14px 0}
+.gear{margin-left:auto;width:38px;height:38px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:grid;place-items:center;z-index:9;padding:20px;animation:in .25s ease}
+.modal .card{width:100%;max-width:420px;margin:0}
+.hide{display:none!important}
+@media print{
+  html,body{background:#fff;overflow:visible;height:auto;display:block}
+  #app>*:not(main),#grid{display:none!important}
+  #app,main,.view,.scroll{position:static!important;display:block!important;overflow:visible!important;height:auto!important;padding:0!important;background:none!important}
+  .view:not(#v-doc),#v-doc .no-print{display:none!important}
+  #paper{border-radius:0;padding:0;font-size:13pt}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<svg id="grid" width="100%" height="100%" aria-hidden="true"><defs><pattern id="gp" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#17171b" stroke-width="1"/></pattern><radialGradient id="gf" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="gm"><rect width="100%" height="100%" fill="url(#gf)"/></mask></defs><rect width="100%" height="100%" fill="url(#gp)" mask="url(#gm)"/></svg>
+
+<header>
+<svg id="logo" viewBox="0 0 64 64" fill="none" stroke="#f0c75e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path class="draw" d="M32 10v38M20 52h24"/>
+<g class="beam"><path class="draw" d="M14 22h36"/><path class="draw" d="M14 22l-7 15h14zM50 22l-7 15h14z"/></g>
+</svg>
+<h1>Еңбек құқығы</h1>
+<button class="ib gear" id="gear" aria-label="Баптау"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+
+<main>
+<!-- CHAT -->
+<section class="view on" id="v-chat">
+<div class="scroll" id="chatScroll">
+<div class="empty" id="empty">
+<svg viewBox="0 0 80 80" fill="none" stroke="#f0c75e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="40" r="34" stroke="#26262c"/><circle cx="40" cy="40" r="34" stroke-dasharray="40 174"><animateTransform attributeName="transform" type="rotate" from="0 40 40" to="360 40 40" dur="6s" repeatCount="indefinite"/></circle><path d="M40 20v36M30 58h20M22 28h36M22 28l-5 11h10zM58 28l-5 11h10z"/></svg>
+<div class="chips" id="qchips"></div>
+</div>
+<div id="msgs"></div>
+</div>
+<div class="bar">
+<textarea id="q" rows="1" placeholder="Сұрақ жаз…"></textarea>
+<button class="ib hide" id="mic" aria-label="Дауыс"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<button class="ib go" id="send" aria-label="Жіберу"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+<div class="note">AI кеңесі заңгердің орнын баспайды</div>
+</section>
+
+<!-- CONTRACT -->
+<section class="view" id="v-con">
+<div class="scroll">
+<div class="card">
+<div class="f"><textarea class="big" id="ctext" placeholder="Келісімшарт мәтінін қой"></textarea></div>
+<button class="btn" id="cgo">Тексеру</button>
+</div>
+<div id="cres"></div>
+</div>
+</section>
+
+<!-- CALC -->
+<section class="view" id="v-calc">
+<div class="scroll">
+<div class="chips l" id="cchips"></div>
+<div class="card" id="cform"></div>
+<div class="card" id="cout"></div>
+</div>
+</section>
+
+<!-- DOC -->
+<section class="view" id="v-doc">
+<div class="scroll">
+<div class="docs no-print" id="dlist"></div>
+<div class="no-print" id="dform"></div>
+<div id="paper" class="hide"></div>
+<div class="row no-print hide" id="dact">
+<button class="btn ghost" id="dcopy">Көшіру</button>
+<button class="btn" id="dpdf">PDF</button>
+</div>
+</div>
+</section>
+</main>
+
+<nav id="nav">
+<button data-v="chat" class="on"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Сұрақ</button>
+<button data-v="con"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg>Келісім</button>
+<button data-v="calc"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>Есеп</button>
+<button data-v="doc"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg>Құжат</button>
+</nav>
+<div class="modal hide" id="set"><div class="card">
+<div class="f"><label for="key">API кілт</label><input id="key" type="password" placeholder="qwq_…" autocomplete="off"></div>
+<div class="f"><label for="url">Сервер</label><input id="url" type="text"></div>
+<div class="row"><button class="btn ghost" id="sx">Жабу</button><button class="btn" id="ss">Сақтау</button></div>
+</div></div>
+</div>
+
+<script>
+const DEF='https://qwq5.mirasnrmatov.workers.dev';
+const base=()=>store.get('url',DEF)||DEF,key=()=>store.get('key','');
+const hdr=()=>({'Content-Type':'application/json',Authorization:'Bearer '+key()});
+const LAW=`Қазақстан Республикасының Еңбек кодексі бойынша тексерілген ережелер:
+- Жұмыс уақыты: аптасына 40 сағаттан аспайды (68-бап). 14–16 жас: 24 сағат, 16–18 жас: 36 сағат (69-бап). 1-2 топ мүгедектер: 36 сағат.
+- Жыл сайынғы ақылы еңбек демалысы: кемінде 24 күнтізбелік күн.
+- Сынақ мерзімі: 3 айдан аспайды.
+- Жұмыскердің бастамасымен шығу: жұмыс берушіні 1 ай бұрын жазбаша ескерту.
+- Жұмыс беруші бастамасымен (штат қысқарту, тарату): 1 ай бұрын жазбаша ескерту және орташа айлық жалақы мөлшерінде өтемақы.
+- Жалақы: айына кемінде бір рет, есепті айдан кейінгі айдың 10-ына дейін төленеді. Кешіктіру — заң бұзу.
+- Түнгі, асыра және демалыс/мереке күнгі жұмыс: кемінде 1,5 есе төленеді.
+- Шығарда пайдаланылмаған демалыс үшін өтемақы төленеді.
+- Дау: алдымен жұмыс берушіге жазбаша талап, содан кейін еңбек инспекциясына шағым немесе сот.`;
+const SYS=`Сен — Қазақстан еңбек құқығы көмекшісісің. Тек қазақша жауап бер. Қысқа, нақты жаз: көбі 6 сөйлем немесе қысқа тізім. Төмендегі базаға сүй. Бап нөмірін тек базада көрсетілсе ғана айт, өзің ойдан нөмір қоспа. Базада жоқ нәрсені білмесең, "Еңбек кодексінен немесе еңбек инспекциясынан тексер" де. Заң 2026 жылы өзгеріп жатыр, сенімсіз болсаң ашық айт. Маңызды ретінде **қалың** мәтін қолдан.\n\n${LAW}`;
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+async function ask(messages,timeout=70000){
+  if(!key()){openSet();throw new Error('nokey')}
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),timeout);
+  try{
+    try{
+      const r=await fetch(base()+'/v1/chat/completions',{method:'POST',headers:hdr(),body:JSON.stringify({model:'qwq-5',messages,temperature:.3}),signal:ctl.signal});
+      if(!r.ok)throw 0;const j=await r.json();const a=j.choices?.[0]?.message?.content;if(!a)throw 0;return a;
+    }catch(e){
+      if(ctl.signal.aborted)throw e;
+      const sys=messages[0].content,rest=messages.slice(1),last=rest[rest.length-1].content;
+      const hist=rest.slice(0,-1).map(m=>({role:m.role,content:m.content}));
+      const r=await fetch(base()+'/api/chat',{method:'POST',headers:hdr(),body:JSON.stringify({message:sys+'\n\nСұрақ: '+last,history:hist,user:'enbek',web:false}),signal:ctl.signal});
+      const j=await r.json();const a=j.answer||j.reply||j.response||j.text;if(!a)throw 0;return a;
+    }
+  }finally{clearTimeout(t)}
+}
+const ERR='Байланыс жоқ немесе кілт қате.';
+
+/* nav */
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  $$('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));};
+
+/* chat */
+const QS=['Жалақы кешікті, не істеймін?','Сынақ мерзімі қанша?','Мені заңсыз шығарды','Демалыс қанша күн?'];
+$('#qchips').innerHTML=QS.map(q=>`<button class="chip">${esc(q)}</button>`).join('');
+$('#qchips').onclick=e=>{const c=e.target.closest('.chip');if(c){$('#q').value=c.textContent;sendQ()}};
+let hist=store.get('hist',[]);
+function fmt(t){
+  const lines=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n');let h='',ul=false;
+  for(const l of lines){const m=l.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);
+    if(m){if(!ul){h+='<ul>';ul=true}h+='<li>'+m[1]+'</li>'}
+    else{if(ul){h+='</ul>';ul=false}if(l.trim())h+='<p>'+l+'</p>'}}
+  return h+(ul?'</ul>':'');
+}
+function add(role,text){
+  $('#empty').classList.add('hide');
+  const d=document.createElement('div');d.className='m '+(role==='user'?'u':'a');
+  d.innerHTML=role==='user'?esc(text):fmt(text);$('#msgs').appendChild(d);
+  const s=$('#chatScroll');s.scrollTop=s.scrollHeight;return d;
+}
+hist.forEach(m=>add(m.role,m.content));
+let busy=false;
+async function sendQ(){
+  const el=$('#q'),text=el.value.trim();if(!text||busy)return;
+  busy=true;el.value='';el.style.height='auto';add('user',text);
+  const th=add('assistant','');th.innerHTML='<div class="dots"><i></i><i></i><i></i></div>';
+  try{
+    const ans=await ask([{role:'system',content:SYS},...hist.slice(-8),{role:'user',content:text}]);
+    th.innerHTML=fmt(ans);hist.push({role:'user',content:text},{role:'assistant',content:ans});store.set('hist',hist.slice(-20));
+  }catch(e){th.textContent=ERR}
+  busy=false;const s=$('#chatScroll');s.scrollTop=s.scrollHeight;
+}
+$('#send').onclick=sendQ;
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendQ()}});
+$('#q').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,120)+'px'});
+(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  const mic=$('#mic');mic.classList.remove('hide');let rec=null;
+  mic.onclick=()=>{if(rec){rec.stop();return}
+    rec=new SR();rec.lang='kk-KZ';rec.interimResults=false;
+    rec.onresult=e=>{$('#q').value=e.results[0][0].transcript;sendQ()};
+    rec.onend=()=>{rec=null;mic.classList.remove('rec')};rec.onerror=()=>{};
+    mic.classList.add('rec');try{rec.start()}catch(e){rec=null;mic.classList.remove('rec')}};
+})();
+
+/* contract */
+const ICON={red:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>',
+yellow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>',
+green:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>'};
+const VD={ok:['green','Қол қоюға болады'],fix:['yellow','Өзгерту керек'],danger:['red','Қауіпті']};
+$('#cgo').onclick=async()=>{
+  const t=$('#ctext').value.trim();if(t.length<30){return}
+  const b=$('#cgo');b.disabled=true;b.textContent='…';
+  $('#cres').innerHTML='<div class="card"><div class="dots"><i></i><i></i><i></i></div></div>';
+  const p=`Еңбек шартының мәтінін базаға сай тексер. Тек JSON қайтар, басқа мәтін жоқ:
+{"verdict":"ok|fix|danger","issues":[{"level":"red|yellow|green","text":"қысқа қазақша түсініктеме"}]}
+Ең көбі 7 пункт. red — заңға қайшы, yellow — жетіспейді немесе түсініксіз, green — дұрыс. Жалақы, жұмыс уақыты, демалыс, сынақ мерзімі, шығу тәртібін қара.\n\nМәтін:\n${t.slice(0,6000)}`;
+  try{
+    const a=await ask([{role:'system',content:SYS},{role:'user',content:p}],90000);
+    let d=null;try{d=JSON.parse(a.slice(a.indexOf('{'),a.lastIndexOf('}')+1))}catch(e){}
+    if(d&&Array.isArray(d.issues)){
+      const [c,l]=VD[d.verdict]||VD.fix;
+      $('#cres').innerHTML=`<div class="card"><div class="verdict ${c}" style="color:var(--${c==='red'?'rd':c==='yellow'?'yl':'gn'})">${ICON[c]}<span>${l}</span></div></div><div class="card">${d.issues.map(i=>{const lv=ICON[i.level]?i.level:'yellow';return `<div class="is ${lv}">${ICON[lv]}<div>${esc(String(i.text||''))}</div></div>`}).join('')}</div>`;
+    }else $('#cres').innerHTML=`<div class="card m a" style="max-width:none">${fmt(a)}</div>`;
+  }catch(e){$('#cres').innerHTML=`<div class="card">${ERR}</div>`}
+  b.disabled=false;b.textContent='Тексеру';
+};
+
+/* calc */
+const nf=n=>Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g,' ');
+const fd=d=>d.toLocaleDateString('ru-RU');
+const today=()=>new Date().toISOString().slice(0,10);
+const CALCS=[
+ {id:'leave',name:'Демалыс өтемақысы',f:[['sal','Айлық жалақы, ₸','number'],['days','Пайдаланылмаған күн','number']],
+  run:v=>{const r=v.sal/29.3*v.days;return `<div class="res">${nf(r)} ₸<small>шамамен</small></div>`}},
+ {id:'ot',name:'Асыра жұмыс',f:[['sal','Айлық жалақы, ₸','number'],['norm','Айдағы норма, сағ','number',168],['h','Асыра сағат','number']],
+  run:v=>{const r=v.sal/v.norm*v.h*1.5;return `<div class="res">${nf(r)} ₸<small>кемінде, 1,5 есе</small></div>`}},
+ {id:'vac',name:'Демалыс күндері',f:[['d','Басталуы','date',today()],['n','Күн саны','number',24]],
+  run:v=>{const s=new Date(v.d),e=new Date(s);e.setDate(e.getDate()+v.n-1);const b=new Date(e);b.setDate(b.getDate()+1);
+   return `<div class="res">${fd(e)}<small>соңғы күн · жұмысқа шығу ${fd(b)}<br>мерекелерсіз есептелген</small></div>`}},
+ {id:'ex',name:'Шығу күні',f:[['d','Өтініш күні','date',today()]],
+  run:v=>{const s=new Date(v.d),e=new Date(s);e.setMonth(e.getMonth()+1);return `<div class="res">${fd(e)}<small>1 ай ескерту мерзімі</small></div>`}}
+];
+let cur=0;
+function drawCalc(){
+  $('#cchips').innerHTML=CALCS.map((c,i)=>`<button class="chip ${i===cur?'on':''}" data-i="${i}">${c.name}</button>`).join('');
+  const c=CALCS[cur];
+  $('#cform').innerHTML=c.f.map(([k,l,t,d])=>`<div class="f"><label for="c_${k}">${l}</label><input id="c_${k}" type="${t}" ${t==='number'?'inputmode="decimal" min="0"':''} ${d!==undefined?`value="${d}"`:''}></div>`).join('');
+  $('#cform').oninput=calc;calc();
+}
+function calc(){
+  const c=CALCS[cur],v={};let ok=true;
+  for(const [k,,t] of c.f){const x=$('#c_'+k).value;if(t==='number'){v[k]=parseFloat(x);if(!(v[k]>0))ok=false}else{v[k]=x;if(!x)ok=false}}
+  $('#cout').innerHTML=ok?c.run(v):'<div class="res" style="color:var(--mu)">—</div>';
+}
+$('#cchips').onclick=e=>{const b=e.target.closest('.chip');if(b){cur=+b.dataset.i;drawCalc()}};
+drawCalc();
+
+/* docs */
+const I={
+ out:'<svg viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg>',
+ sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>',
+ shield:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+ coin:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.5c0-1 1-1.8 3-1.8s3 .8 3 1.8-1 1.5-3 2-3 1-3 2 1 1.8 3 1.8 3-.8 3-1.8M12 6v1.7M12 16.3V18"/></svg>'};
+const common=[['co','Мекеме','text'],['boss','Басшы (ТАӘ)','text'],['name','Сіздің ТАӘ','text'],['pos','Лауазым','text']];
+const DOCS=[
+ {n:'Жұмыстан шығу',i:I.out,f:[...common,['d','Соңғы жұмыс күні','date']],
+  t:v=>`Кімге: ${v.co}, ${v.boss}\nКімнен: ${v.pos}, ${v.name}\n\n<h2>ӨТІНІШ</h2>Мені ${fdd(v.d)} бастап өз қалауым бойынша ${v.pos} лауазымынан босатуыңызды сұраймын. Еңбек кодексіне сәйкес жұмыс берушіні 1 ай бұрын жазбаша ескертемін.\n\nЕсеп айырысуды және пайдаланылмаған демалыс өтемақысын төлеуіңізді сұраймын.\n\nКүні: ${fd(new Date())}\nҚолы: ____________  ${v.name}`},
+ {n:'Демалыс',i:I.sun,f:[...common,['d','Басталуы','date'],['n','Күн саны','number',24]],
+  t:v=>`Кімге: ${v.co}, ${v.boss}\nКімнен: ${v.pos}, ${v.name}\n\n<h2>ӨТІНІШ</h2>Маған ${fdd(v.d)} бастап ${v.n} күнтізбелік күн жыл сайынғы ақылы еңбек демалысын беруіңізді сұраймын.\n\nКүні: ${fd(new Date())}\nҚолы: ____________  ${v.name}`},
+ {n:'Еңбек инспекциясына шағым',i:I.shield,f:[['ins','Инспекция атауы','text','Жамбыл облысының еңбек инспекциясы'],['co','Мекеме','text'],['name','Сіздің ТАӘ','text'],['pos','Лауазым','text'],['why','Не болды?','area']],
+  t:v=>`Кімге: ${v.ins}\nКімнен: ${v.name}\n\n<h2>ШАҒЫМ</h2>Мен ${v.co} мекемесінде ${v.pos} болып жұмыс істеймін (істедім).\n\n${v.why}\n\nОсы жағдай Қазақстан Республикасының Еңбек кодексін бұзады деп санаймын. Тексеру жүргізіп, құқықтарымды қалпына келтіруге шара қолдануыңызды сұраймын.\n\nКүні: ${fd(new Date())}\nҚолы: ____________  ${v.name}`},
+ {n:'Жалақы талабы',i:I.coin,f:[...common,['sum','Қарыз сомасы, ₸','number'],['per','Кезең (мысалы, қараша 2026)','text']],
+  t:v=>`Кімге: ${v.co}, ${v.boss}\nКімнен: ${v.pos}, ${v.name}\n\n<h2>ТАЛАП</h2>${v.co} мекемесінде ${v.pos} болып жұмыс істеймін (істедім). ${v.per} кезеңі үшін жалақым ${nf(v.sum)} ₸ мөлшерінде төленген жоқ.\n\nЕңбек кодексіне сәйкес қарызды 5 жұмыс күні ішінде төлеуіңізді сұраймын. Әйтпесе еңбек инспекциясына және сотқа жүгінемін.\n\nКүні: ${fd(new Date())}\nҚолы: ____________  ${v.name}`}
+];
+function fdd(s){return s?fd(new Date(s)):'____'}
+let dcur=-1;
+$('#dlist').innerHTML=DOCS.map((d,i)=>`<button class="dc" data-i="${i}">${d.i}<span>${d.n}</span></button>`).join('');
+$('#dlist').onclick=e=>{const b=e.target.closest('.dc');if(!b)return;dcur=+b.dataset.i;
+  $$('.dc').forEach(x=>x.classList.toggle('on',x===b));drawDoc()};
+function drawDoc(){
+  const d=DOCS[dcur];
+  $('#dform').innerHTML=`<div class="card">${d.f.map(([k,l,t,def])=>`<div class="f"><label for="d_${k}">${l}</label>${t==='area'?`<textarea class="big" style="min-height:90px" id="d_${k}"></textarea>`:`<input id="d_${k}" type="${t}" ${def!==undefined?`value="${def}"`:''}>`}</div>`).join('')}</div>`;
+  $('#dform').oninput=paper;paper();
+  $('#paper').classList.remove('hide');$('#dact').classList.remove('hide');
+}
+function dvals(){const d=DOCS[dcur],v={};for(const [k,,t] of d.f){const x=$('#d_'+k).value.trim();v[k]=t==='number'?(parseFloat(x)||0):(x||'________')}return v}
+function paper(){
+  const v=dvals(),raw=DOCS[dcur].t(v);
+  // escape everything except our <h2> tags
+  const parts=raw.split(/(<h2>.*?<\/h2>)/);
+  $('#paper').innerHTML=parts.map(p=>p.startsWith('<h2>')?p:esc(p)).join('');
+}
+$('#dcopy').onclick=async()=>{const b=$('#dcopy');
+  try{await navigator.clipboard.writeText($('#paper').innerText);b.textContent='Көшірілді'}catch(e){b.textContent='Қате'}
+  setTimeout(()=>b.textContent='Көшіру',1500)};
+$('#dpdf').onclick=()=>{try{window.print()}catch(e){}};
+/* settings */
+function openSet(){$('#key').value=key();$('#url').value=base();$('#set').classList.remove('hide')}
+$('#gear').onclick=openSet;
+$('#sx').onclick=()=>$('#set').classList.add('hide');
+$('#set').onclick=e=>{if(e.target.id==='set')$('#set').classList.add('hide')};
+$('#ss').onclick=()=>{store.set('key',$('#key').value.trim());store.set('url',$('#url').value.trim().replace(/\/+$/,'')||DEF);$('#set').classList.add('hide')};
+if(!key())setTimeout(openSet,600);
+</script>
+</body>
+</html>
